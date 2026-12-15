@@ -344,7 +344,7 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      {/* ── OFFICIAL INVITATION CARD ──────────────────────────────────────────── */}
+      {/* ── OFFICIAL INVITATION CARD ────────────────────────────────────────────
       <section id="invitation" className="py-16 lg:py-24 px-6 bg-card/40">
         <div className="max-w-md mx-auto text-center">
           <SectionHeading title="Our Invitation" subtitle="With the blessings of our families" />
@@ -368,7 +368,7 @@ export default function WeddingPage() {
             </a>
           </motion.div>
         </div>
-      </section>
+      </section> */}
 
       {/* ── VENUE ─────────────────────────────────────────────────────────────── */}
       <section className="py-16 lg:py-24 px-6">
