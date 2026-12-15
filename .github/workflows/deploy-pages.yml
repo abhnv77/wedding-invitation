@@ -1,8 +1,9 @@
 name: Deploy wedding site to GitHub Pages
 
+# The site is hosted on Vercel, so this GitHub Pages deploy no longer runs on
+# every push. To use it, turn on Settings > Pages > Source: GitHub Actions,
+# then start it from the Actions tab with "Run workflow".
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
