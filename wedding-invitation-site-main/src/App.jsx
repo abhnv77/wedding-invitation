@@ -6,7 +6,7 @@ import Home from "./pages/Home";
 
 function App() {
   return (
-    <Router basename="/wedding-invitation">
+    <Router basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route element={<WeddingLayout />}>
           <Route path="/" element={<Home />} />

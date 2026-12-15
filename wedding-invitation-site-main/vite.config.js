@@ -7,8 +7,9 @@ import { defineConfig } from "vite";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  // Served from https://<user>.github.io/wedding-invitation/
-  base: "/wedding-invitation/",
+  // "/" for Vercel and local dev. The GitHub Pages workflow sets
+  // BASE_PATH=/wedding-invitation/ because Pages serves the site from that folder.
+  base: process.env.BASE_PATH || "/",
   plugins: [react()],
   resolve: {
     alias: {
