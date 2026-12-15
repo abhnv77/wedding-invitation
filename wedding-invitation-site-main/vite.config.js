@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
   const hasBase44Proxy = Boolean(env.VITE_BASE44_APP_BASE_URL);
 
   return {
+    base: "/wedding-invitation/",
     plugins: [
       react(),
       ...(hasBase44Proxy
