@@ -178,6 +178,15 @@ function CountdownCard() {
 const events = [
   {
     date: WEDDING_DATE,
+    title: "Bride's Departure",
+    desc: "The bride's family leaves home for the wedding venue. Family and friends joining from the bride's side are welcome.",
+    time: "10:45 AM",
+    venue: "Bride's residence",
+    // venueMapUrl: "PASTE_HOUSE_MAPS_LINK_HERE",   // remove the // to add a pin
+    featured: false,
+  },
+  {
+    date: WEDDING_DATE,
     title: "Muhurtham",
     desc: "Anaina & Dileesh invite you and your family to celebrate their wedding, surrounded by family, friends, and love.",
     time: MUHURTHAM_TIME,

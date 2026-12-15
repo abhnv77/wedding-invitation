@@ -1,4 +1,9 @@
-import { Heart } from "lucide-react";
+import { Heart, Phone } from "lucide-react";
+
+// ✏️ EDIT THESE
+const CONTACT_NAME = "Kannan P. S.";
+const CONTACT_PHONE_DISPLAY = "+91 8129210288";   // how it looks on the page
+const CONTACT_PHONE_LINK = "+919876543210";        // no spaces, with +91
 
 export default function Footer() {
   return (
@@ -15,14 +20,21 @@ export default function Footer() {
         <p className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-1">
           January 10, 2027 · Changanassery, Kerala
         </p>
-        <p className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-1">
+        <p className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">
           Sharing happiness: Kannan P. S.
         </p>
-        {/* Add a contact line here if you want, e.g.:
-        <p className="font-body text-xs tracking-widest text-muted-foreground mb-1">
-          Contact: +91 XXXXX XXXXX
+
+        <p className="font-body text-[10px] tracking-[0.3em] uppercase text-primary mb-2">
+          For any queries
         </p>
-        */}
+        <a
+          href={`tel:${CONTACT_PHONE_LINK}`}
+          className="inline-flex items-center gap-2 font-body text-sm text-foreground transition-colors hover:text-primary"
+        >
+          <Phone className="w-3.5 h-3.5 text-primary" />
+           {CONTACT_PHONE_DISPLAY}
+        </a>
+
         <p className="font-body text-xs text-muted-foreground/60 mt-6">
           Made with love
         </p>
