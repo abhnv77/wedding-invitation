@@ -24,7 +24,7 @@ import Home from "./pages/Home";
 
 function App() {
   return (
-    <Router>
+    <Router basename="/wedding-invitation">
       <Routes>
         <Route element={<WeddingLayout />}>
           <Route path="/" element={<Home />} />
