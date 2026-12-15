@@ -3,7 +3,7 @@ import { Heart, Phone } from "lucide-react";
 // ✏️ EDIT THESE
 const CONTACT_NAME = "Kannan P. S.";
 const CONTACT_PHONE_DISPLAY = "+91 8129210288";   // how it looks on the page
-const CONTACT_PHONE_LINK = "+919876543210";        // no spaces, with +91
+const CONTACT_PHONE_LINK = "+918129210288";       // no spaces, with +91
 
 export default function Footer() {
   return (
@@ -21,7 +21,7 @@ export default function Footer() {
           January 10, 2027 · Changanassery, Kerala
         </p>
         <p className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">
-          Sharing happiness: Kannan P. S.
+          Sharing happiness: {CONTACT_NAME}
         </p>
 
         <p className="font-body text-[10px] tracking-[0.3em] uppercase text-primary mb-2">

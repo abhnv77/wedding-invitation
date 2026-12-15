@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import imgHero from '@/assests/1x/arch-photo.jpg';
-import imgStory1 from '@/assests/1x/flower-garden-holding-hands.jpg';
-import imgStory2 from '@/assests/1x/forehead-touch-intimate.jpg';
-import imgStory3 from '@/assests/1x/walking-orange-dress.jpg';
-import imgStory4 from '@/assests/1x/smiling-portrait-together.jpg';
-import imgStory5 from '@/assests/1x/sitting-looking-at-each-other.jpg';
-import imgStory6 from '@/assests/1x/hands-on-bench.jpg';
-import invitationCard from '@/assests/invitation-card.jpg';
+import IMG_HERO from '@/assests/1x/arch-photo.jpg';
+import IMG_STORY1 from '@/assests/1x/flower-garden-holding-hands.jpg';
+import IMG_STORY2 from '@/assests/1x/forehead-touch-intimate.jpg';
+import IMG_STORY3 from '@/assests/1x/walking-orange-dress.jpg';
+import IMG_STORY4 from '@/assests/1x/smiling-portrait-together.jpg';
+import IMG_STORY5 from '@/assests/1x/sitting-looking-at-each-other.jpg';
+import IMG_STORY6 from '@/assests/1x/hands-on-bench.jpg';
 import {
   Heart,
   ChevronDown,
@@ -17,17 +16,7 @@ import {
   Plane,
   Car,
   Train,
-  Download,
 } from "lucide-react";
-
-// ── Couple photos ──────────────────────────────────────────────────────────────
-const IMG_HERO = imgHero;
-const IMG_STORY1 = imgStory1;
-const IMG_STORY2 = imgStory2;
-const IMG_STORY3 = imgStory3;
-const IMG_STORY4 = imgStory4;
-const IMG_STORY5 = imgStory5;
-const IMG_STORY6 = imgStory6;
 
 // ── Wedding details ────────────────────────────────────────────────────────────
 const VENUE_NAME = "The Silver Palace Convention Centre";
@@ -38,13 +27,6 @@ const WEDDING_DATE = "Sunday, January 10, 2027";
 const MUHURTHAM_TIME = "11:48 AM - 12:25 PM";
 const COUNTDOWN_TARGET = new Date("2027-01-10T11:48:00+05:30").getTime();
 const COUNTDOWN_UNITS = ["Days", "Hours", "Minutes", "Seconds"];
-
-function createImageFallbackHandler(fallbackSrc) {
-  return (event) => {
-    event.currentTarget.onerror = null;
-    event.currentTarget.src = fallbackSrc;
-  };
-}
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function Divider() {
@@ -79,23 +61,8 @@ function SectionHeading({ title, subtitle }) {
   );
 }
 
-function StoryImage({ src, alt, className = "", fallbackSrc }) {
-  return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      fetchPriority="low"
-      sizes="(min-width: 1024px) 22rem, 45vw"
-      onError={
-        fallbackSrc
-          ? createImageFallbackHandler(fallbackSrc)
-          : undefined
-      }
-      className={className}
-    />
-  );
+function StoryImage({ src, alt, className = "" }) {
+  return <img src={src} alt={alt} loading="lazy" decoding="async" className={className} />;
 }
 
 function getTimeRemaining(targetTime) {
@@ -211,7 +178,6 @@ const storyChapters = [
     quote: "Every love story is beautiful.",
     text: "Two paths crossed, and with them came shared laughter, long conversations, and a feeling that felt like home. Neither of them knew it then, but something beautiful had already begun.",
     images: [IMG_STORY5, IMG_STORY3],
-    fallbackImages: [imgStory5, imgStory3],
     layout: "right",
   },
   {
@@ -220,7 +186,6 @@ const storyChapters = [
     quote: "Two families. One happy beginning.",
     text: "With each passing day, the bond grew stronger. Anaina and Dileesh knew they wanted to walk through life together, and with the blessings of their families, they said yes to forever.",
     images: [IMG_STORY1, IMG_STORY2],
-    fallbackImages: [imgStory1, imgStory2],
     layout: "left",
   },
   {
@@ -229,7 +194,6 @@ const storyChapters = [
     quote: "Two lives. One journey. One forever.",
     text: "Today, surrounded by the people they love most, Anaina and Dileesh will stand hand in hand — and begin their forever.",
     images: [IMG_STORY6, IMG_STORY4],
-    fallbackImages: [imgStory6, imgStory4],
     layout: "right",
   },
 ];
@@ -246,10 +210,7 @@ export default function WeddingPage() {
             src={IMG_HERO}
             alt="Anaina and Dileesh"
             loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            sizes="100vw"
-            onError={createImageFallbackHandler(imgHero)}
+            fetchpriority="high"
             className="w-full h-full object-cover object-[center_27%]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-background" />
@@ -344,31 +305,6 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      {/* ── OFFICIAL INVITATION CARD ────────────────────────────────────────────
-      <section id="invitation" className="py-16 lg:py-24 px-6 bg-card/40">
-        <div className="max-w-md mx-auto text-center">
-          <SectionHeading title="Our Invitation" subtitle="With the blessings of our families" />
-          <motion.div
-            initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-          >
-            <img
-              src={invitationCard}
-              alt="Wedding invitation card of Anaina Suresh and Dileesh D."
-              loading="lazy"
-              decoding="async"
-              className="w-full rounded-lg shadow-xl"
-            />
-            <a
-              href={invitationCard}
-              download="Anaina-Dileesh-Wedding-Invitation.jpg"
-              className="mt-6 inline-flex items-center gap-2 font-body text-xs tracking-widest uppercase text-primary transition-colors hover:text-primary/80"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Save invitation
-            </a>
-          </motion.div>
-        </div>
-      </section> */}
 
       {/* ── VENUE ─────────────────────────────────────────────────────────────── */}
       <section className="py-16 lg:py-24 px-6">
@@ -516,10 +452,10 @@ export default function WeddingPage() {
                 {/* Images side */}
                 <div className="grid grid-cols-2 gap-3 lg:gap-4">
                   <div className="rounded-lg overflow-hidden aspect-[3/4] shadow-md col-span-1">
-                    <StoryImage src={ch.images[0]} alt={ch.title} className="w-full h-full object-cover" fallbackSrc={ch.fallbackImages?.[0]} />
+                    <StoryImage src={ch.images[0]} alt={ch.title} className="w-full h-full object-cover" />
                   </div>
                   <div className="rounded-lg overflow-hidden aspect-[3/4] shadow-md col-span-1 mt-8 lg:mt-12">
-                    <StoryImage src={ch.images[1]} alt={ch.title} className="w-full h-full object-cover" fallbackSrc={ch.fallbackImages?.[1]} />
+                    <StoryImage src={ch.images[1]} alt={ch.title} className="w-full h-full object-cover" />
                   </div>
                 </div>
               </div>
